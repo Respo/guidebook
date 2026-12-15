@@ -1,15 +1,15 @@
 
 # Respo Guidebook
 
-开发使用配对的 Calcit CLI 和 `@calcit/procs` 0.62.0-rc.1，更新依赖后重新生成前端。使用正式 Docs Workflow 0.1.8、Alerts 0.14.23 和 Reel 0.11.22。
+开发使用配对的 Calcit CLI 和 `@calcit/procs` 0.63.0，更新依赖后重新生成前端。使用正式 Docs Workflow 0.1.10、Alerts 0.14.25 和 Reel 0.11.24。
 
-Guide 说明当前 Ref/watch、Option、event handler/app dispatch、名义 Store 和宿主边界。
+Guide 说明当前显式 dispatch/render、Option、event handler/app dispatch、名义 Store 和宿主边界。
 旧 Beginner Guide、部分 Guide 实现说明和 API 仍有历史片段，尚未全部迁移或独立执行；站点构建通过不代表
 所有旧示例都可用于当前版本。新应用以维护中的模板和已发布接口为准。
 
 ## 开发与验收
 
-Node 24、Yarn 4.18.0、正式 0.62.0-rc.1 CLI。
+Node 24、Yarn 4.18.0、正式 0.63.0 CLI。
 
 ```bash
 corepack enable
