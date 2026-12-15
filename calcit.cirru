@@ -36,6 +36,7 @@
             when config/dev? $ println |Dispatch: op
             reset! *reel $ typed/record-op updater @*reel op (generate-id!)
               :timestamp $ shared/date-now-snapshot
+            render-app!
             , &unit
           :examples $ []
           :schema $ quote $ Fn docs-workflow.schema/Op (-> Unit) (:features :io :js-ffi :state)
@@ -44,7 +45,6 @@
             println "|Running mode:" $ if config/dev? |dev |release
             if config/dev? $ calcit.js/load-console-formatter!
             render-app!
-            add-watch! *reel :changes $ fn (reel prev) (render-app!)
             listen-devtools-toggle! |k $ fn () $ on-control! (typed/Control :toggle)
             browser/set-before-unload! $ fn (event) (persist-storage!)
             browser/set-interval! persist-storage! 60000
@@ -60,6 +60,7 @@
           :code $ quote $ defn on-control! (control)
             when config/dev? $ println |Dispatch: control
             reset! *reel $ typed/apply-control updater @*reel control
+            render-app!
             , &unit
           :examples $ []
           :schema $ quote $ Fn typed/Control (-> Unit) (:features :io :js-ffi :state)
@@ -72,9 +73,9 @@
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
-              do (remove-watch! *reel :changes) (clear-cache!)
-                add-watch! *reel :changes $ fn (reel prev) (render-app!)
+              do (clear-cache!)
                 reset! *reel $ typed/refresh updater @*reel schema/store
+                render-app!
                 (js-cast hud! (Fn String String (-> Unit) (:features :js-ffi)))
                   , |ok~ |Ok
               (js-cast hud! (Fn String JsObject (-> Unit) (:features :js-ffi)))
