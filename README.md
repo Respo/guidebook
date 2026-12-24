@@ -1,7 +1,7 @@
 
 # Respo Guidebook
 
-在线阅读源码（`calcit.cirru`）：[Calcit Viewer](https://repo.calcit-lang.org/calcit-viewer/?repo=Respo/guidebook)
+在线阅读源码（`calcit.cirru`）：<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=Respo/guidebook" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>
 
 开发使用配对的 Calcit CLI 和 `@calcit/procs` 0.78.0，更新依赖后重新生成前端。使用正式 Docs Workflow 0.1.15、Reel 0.11.32 和 Respo 0.20.24。
 
