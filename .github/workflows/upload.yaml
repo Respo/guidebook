@@ -26,10 +26,10 @@ jobs:
     - name: Enable Corepack
       run: corepack enable && corepack prepare yarn@4.18.0 --activate
 
-    - uses: calcit-lang/setup-calcit@v1.5.3
+    - uses: calcit-lang/setup-calcit@v1.5.4
       with:
         tools: calcit,caps
-        caps-version: "0.2.0"
+        caps-version: "0.2.1"
         deps-file: deps.cirru
 
     - name: Install dependencies

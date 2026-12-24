@@ -1,7 +1,9 @@
 
 # Respo Guidebook
 
-开发使用配对的 Calcit CLI 和 `@calcit/procs` 0.63.0，更新依赖后重新生成前端。使用正式 Docs Workflow 0.1.10、Alerts 0.14.25 和 Reel 0.11.24。
+在线阅读源码（`calcit.cirru`）：[Calcit Viewer](https://repo.calcit-lang.org/calcit-viewer/?repo=Respo/guidebook)
+
+开发使用配对的 Calcit CLI 和 `@calcit/procs` 0.78.0，更新依赖后重新生成前端。使用正式 Docs Workflow 0.1.15、Reel 0.11.32 和 Respo 0.20.24。
 
 Guide 说明当前显式 dispatch/render、Option、event handler/app dispatch、名义 Store 和宿主边界。
 旧 Beginner Guide、部分 Guide 实现说明和 API 仍有历史片段，尚未全部迁移或独立执行；站点构建通过不代表
