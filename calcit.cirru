@@ -111,6 +111,7 @@
                 DocNode :title "|Define Effect" :key :defeffect :content (load-doc |apis/defeffect.md) :children $ []
                 DocNode :title "|List Rendering" :key :render-list :content (load-doc |guide/render-list.md) :children $ []
                 DocNode :title "|Component States" :key :component-states :content (load-doc |guide/component-states.md) :children $ []
+                DocNode :title "|Polymorphic Hooks & DOM Behaviors" :key :polymorphic-hooks :content (load-doc |guide/polymorphic-hooks.md) :children $ []
                 DocNode :title "|Hot Swapping" :key :hot-swapping :content (load-doc |guide/hot-swapping.md) :children $ []
                 DocNode :title "|Base Components" :key :base-components :content (load-doc |guide/base-components.md) :children $ []
                 DocNode :title "|Server Rendering" :key :server-rendering :content (load-doc |guide/server-rendering.md) :children $ []

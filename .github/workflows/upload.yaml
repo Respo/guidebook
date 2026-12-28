@@ -26,9 +26,10 @@ jobs:
     - name: Enable Corepack
       run: corepack enable && corepack prepare yarn@4.18.0 --activate
 
-    - uses: calcit-lang/setup-calcit@v1.6.1
+    - uses: calcit-lang/setup-calcit@v1.7.0
       with:
         tools: calcit,caps
+        caps-version: "0.3.1"
         deps-file: deps.cirru
 
     - name: Install dependencies
@@ -53,6 +54,7 @@ jobs:
         calcit analyze weak-types --only deprecated-call --summary-only --format json | jq -e '.data.summary.calls == 0'
         calcit docs check-md docs/guide.md --failures-only
         calcit docs check-md docs/guide/dom-events.md --failures-only
+        calcit docs check-md docs/guide/polymorphic-hooks.md --snapshot calcit.cirru --failures-only
 
     - name: Compile and build web app
       env:

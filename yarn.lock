@@ -189,10 +189,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cirru-color@npm:^0.2.3":
-  version: 0.2.3
-  resolution: "cirru-color@npm:0.2.3"
-  checksum: 10c0/ce8d2297f3eb376c575c9a3a66ef4b317b25feb2ccaced385b801839904c9c7dce7cd814422601b0ba20adb769802cb301eea63209d18e630ea3341ebcfddd93
+"cirru-color@npm:^0.2.4":
+  version: 0.2.4
+  resolution: "cirru-color@npm:0.2.4"
+  checksum: 10c0/2c4e0e1f01d2304aaa7bffe9c75aea04be7c6ea3f45bc03c86bc50efa9c03bf7d4611d1ec2f613610491bd288adb298f7942bfedcb14595dc4c8bde8dfb77104
+  languageName: node
+  linkType: hard
+
+"copy-text-to-clipboard@npm:^3.2.2":
+  version: 3.2.2
+  resolution: "copy-text-to-clipboard@npm:3.2.2"
+  checksum: 10c0/451796734a380f7da7b0af27c4d94e449719d3a2f2170e99c7e46eeee54cf3c4b4fdeabc185f6d6e8cbdf932e350831d05e8387c4bae8dcedb7fb961c600ddd4
+  languageName: node
+  linkType: hard
+
+"dayjs@npm:^1.11.13":
+  version: 1.11.23
+  resolution: "dayjs@npm:1.11.23"
+  checksum: 10c0/69ab04bf19c676e44ab50cc2fca223d265f3dafd107151ef3b0f3ad74d360c37caa602abe62f87cb25d90bd9f6bee003698af47df5b0dbf10a998b7b5f3bb3f1
   languageName: node
   linkType: hard
 
@@ -649,7 +663,9 @@ __metadata:
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
     bottom-tip: "npm:^0.1.5"
-    cirru-color: "npm:^0.2.3"
+    cirru-color: "npm:^0.2.4"
+    copy-text-to-clipboard: "npm:^3.2.2"
+    dayjs: "npm:^1.11.13"
     github-markdown-css: "npm:^5.3.0"
     highlight.js: "npm:^11.9.0"
     remarkable: "npm:^2.0.1"

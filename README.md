@@ -3,7 +3,7 @@
 
 在线阅读源码（`calcit.cirru`）：<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=Respo/guidebook" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>
 
-开发使用配对的 Calcit CLI 和 `@calcit/procs` 0.78.0，更新依赖后重新生成前端。使用正式 Docs Workflow 0.1.15、Reel 0.11.32 和 Respo 0.20.24。
+开发使用 Calcit CLI `>=0.80.1` 与 Caps `0.3.1`，更新依赖后重新生成前端。使用正式 Docs Workflow 0.2.0、Reel 0.12.0、Respo UI 0.17.0、Respo Markdown 0.9.30、Respo Router 0.12.42 和 Respo 0.21.0（含 `respo.hooks` 多态 Hooks 与 DOM 行为章节）。
 
 Guide 说明当前显式 dispatch/render、Option、event handler/app dispatch、名义 Store 和宿主边界。
 旧 Beginner Guide、部分 Guide 实现说明和 API 仍有历史片段，尚未全部迁移或独立执行；站点构建通过不代表

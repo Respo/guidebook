@@ -15,6 +15,7 @@
   - [Define Effect](apis/defeffect.md)
   - [List Rendering](guide/render-list.md)
   - [Component States](guide/component-states.md)
+  - [Polymorphic Hooks & DOM Behaviors](guide/polymorphic-hooks.md)
   - [Hot Swapping](guide/hot-swapping.md)
   - [Base Components](guide/base-components.md)
   - [Server Rendering](guide/server-rendering.md)
