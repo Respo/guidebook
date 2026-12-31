@@ -6,5 +6,5 @@
     |Respo/respo-router.calcit |0.13.2
     |Respo/respo-ui.calcit |0.21.0
     |Respo/respo.calcit |0.24.0
-    |calcit-lang/docs-workflow |0.3.0
+    |calcit-lang/docs-workflow |0.3.1
     |calcit-lang/js-ffi |0.2.59
