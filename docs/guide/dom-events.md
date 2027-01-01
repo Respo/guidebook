@@ -8,11 +8,10 @@ Map 读取返回 Option。输入框应用预期文本时，可在这个真实开
 
 ```cirru
 let
-    input-text $ fn (event)
-      fn-type $ Fn (Map Tag Dynamic)
-        -> $ Option String
-      decode-map-as (get event :value)
-        quote $ Option String
+    input-text $ the (Fn (Map Tag Dynamic) (-> (Option String)))
+      fn (event)
+        decode-map-as (get event :value)
+          quote $ Option String
   assert= |hello $ .unwrap $ input-text
     {} $ :value |hello
   assert= true $ .none? $ input-text ({})

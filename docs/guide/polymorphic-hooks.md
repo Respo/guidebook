@@ -33,15 +33,15 @@ let
     empty-payload $ assert-type ({}) (Map respo.schema/CoordKey StateValue)
     next-payload $ assert-type ({} (:query |hooks)) (Map respo.schema/CoordKey StateValue)
     ; 方式 A：直接从 Store 的 :states 绑定（推荐通用写法）
-    states-a $ bind-states-op (:states store) $ fn (cursor next-state)
-      fn-type $ Fn (List respo.schema/CoordKey) (Map respo.schema/CoordKey StateValue) $ -> Op
-      Op :states cursor next-state
+    states-a $ bind-states-op (:states store)
+      the (Fn (List respo.schema/CoordKey) (Map respo.schema/CoordKey StateValue) (-> Op))
+        fn (cursor next-state) (Op :states cursor next-state)
     slot-a $ use-state (>> states-a :search) (Map respo.schema/CoordKey StateValue) empty-payload
     ; 方式 B：从 Reel State<Op, Store> 一步提取 :states 并绑定
     reel0 $ assert-type (new-reel store) (State Op Store)
-    states-b $ bind-reel-states reel0 $ fn (cursor next-state)
-      fn-type $ Fn (List respo.schema/CoordKey) (Map respo.schema/CoordKey StateValue) $ -> Op
-      Op :states cursor next-state
+    states-b $ bind-reel-states reel0
+      the (Fn (List respo.schema/CoordKey) (Map respo.schema/CoordKey StateValue) (-> Op))
+        fn (cursor next-state) (Op :states cursor next-state)
     branch-b $ >> states-b :search
   assert= ([] :search) $ .cursor slot-a
   assert= (Op :states ([] :search) next-payload)
@@ -126,28 +126,27 @@ ns doc.hooks.feed
     docs-workflow.schema :refer $ Op
 
 let
-    render-feed $ fn (states)
-      fn-type $ Fn States (-> Element) $ :features :io :js-ffi :state
-      let
-          feed-scroll $ use-scroll (>> states :feed-scroll)
-            -> (scroll-options)
-              .with-sticky-threshold 12
-              .with-bottom-offset 32
-        div
-          ->
-            DomProps :class-name $ Some |feed-viewport
-            .attach-behavior feed-scroll
-            .chain-on :scroll $ fn (_e _d!)
-              fn-type $ Fn RespoEvent (Fn Op (-> Unit) (:features :io :state)) $ -> Unit
-              ; 业务自定义监听器与 feed-scroll 内部监听器按序共存，互不覆盖
-              , &unit
-          comp-sticky-bar
-            span ({}) $ <>
-              if (.scrolled? feed-scroll) "|Pinned Header" "|Top Header"
-            , feed-scroll None
-          div ({})
-            <> $ str "|Near bottom: " (.near-bottom? feed-scroll)
-          comp-back-top feed-scroll None
+    render-feed $ the (Fn States (-> Element) (:features :io :js-ffi :state))
+      fn (states)
+        let
+            feed-scroll $ use-scroll (>> states :feed-scroll)
+              -> (scroll-options)
+                .with-sticky-threshold 12
+                .with-bottom-offset 32
+          div
+            ->
+              DomProps :class-name $ Some |feed-viewport
+              .attach-behavior feed-scroll
+              .chain-on :scroll $ fn (_e _d!)
+                ; 业务自定义监听器与 feed-scroll 内部监听器按序共存，互不覆盖
+                , &unit
+            comp-sticky-bar
+              span ({}) $ <>
+                if (.scrolled? feed-scroll) "|Pinned Header" "|Top Header"
+              , feed-scroll None
+            div ({})
+              <> $ str "|Near bottom: " (.near-bottom? feed-scroll)
+            comp-back-top feed-scroll None
   , &unit
 ```
 
@@ -177,9 +176,8 @@ ns doc.hooks.plugin
 let
     sandbox $ make-hook-sandbox
     d! $ .dispatcher sandbox
-    mount-plugin $ fn (plugin)
-      fn-type $ Fn P (-> Component) (:generics P) (:where (P RespoPlugin)) (:features :io :state)
-      .ui plugin
+    mount-plugin $ the (Fn P (-> Component) (:generics P) (:where (P RespoPlugin)) (:features :io :state))
+      fn (plugin) (.ui plugin)
     viewer0 $ ->
       use-markdown-viewer (>> (.states sandbox) :notes) "|# Release 0.21.0\n\n- Polymorphic Hooks"
       .with-title "|Release Notes"
